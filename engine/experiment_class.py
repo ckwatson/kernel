@@ -85,7 +85,9 @@ class Experiment:
 
         # as sorted single values
         self.temp = float(input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR)
-        self.RT = R * np.asfarray(input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR)
+        self.RT = R * np.asarray(
+            input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR, dtype=float
+        )
         self.scaling_factor = Experiment.SCALING_FACTOR
         self.Keq_threshold = (
             Keq_threshold if (Keq_threshold is not None) else pow(10, -7)
