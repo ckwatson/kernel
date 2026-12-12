@@ -380,7 +380,6 @@ class Experiment:
                     self.time_slicee,
                     atol=Experiment.abserr,
                     rtol=Experiment.relerr,
-                    ixpr=True,
                 )
             # only compare the previous Keq with the current Keq if we have a previous Keq
             if previous_ln_Keq is not None:
