@@ -85,7 +85,9 @@ class Experiment:
 
         # as sorted single values
         self.temp = float(input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR)
-        self.RT = R * np.asfarray(input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR)
+        self.RT = R * np.asarray(
+            input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR, dtype=float
+        )
         self.scaling_factor = Experiment.SCALING_FACTOR
         self.Keq_threshold = (
             Keq_threshold if (Keq_threshold is not None) else pow(10, -7)
@@ -378,7 +380,6 @@ class Experiment:
                     self.time_slicee,
                     atol=Experiment.abserr,
                     rtol=Experiment.relerr,
-                    ixpr=True,
                 )
             # only compare the previous Keq with the current Keq if we have a previous Keq
             if previous_ln_Keq is not None:
