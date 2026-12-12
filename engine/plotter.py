@@ -9,7 +9,6 @@ from matplotlib.pyplot import figure
 from matplotlib import rc
 from kernel.engine import align
 import matplotlib.pyplot as plt
-from matplotlib import cm
 
 # Fixes "UserWarning: Starting a Matplotlib GUI outside of the main thread will likely fail".
 # https://stackoverflow.com/a/74471578/1147061
@@ -74,7 +73,7 @@ def sub_plots(
     )
     logger.info("            Drawing curves for:")
     # Assign a unique color to each name using a colormap
-    color_map = cm.get_cmap("tab20")
+    color_map = matplotlib.colormaps["tab20"]
     name_list = list(plotting_dict.keys())
     num_colors = 20  # tab20 always has 20 distinct colors
     color_dict = {name: color_map(i % num_colors) for i, name in enumerate(name_list)}
