@@ -42,9 +42,6 @@ class Experiment:
     # constant values
     SCALING_FACTOR = 1000.0 * R  # units are
     ENERGY_BARRIER_DICTIONARY = {"low": 1000.0, "medium": 3000.0, "high": 5000.0}
-    TEMPERATURE_CONVERSION_FACTOR = (
-        273.15  # units are Kelvin (equivalent to 0 degrees Celsius)
-    )
     STANDARD_TEMPERATURE = 298.15  # units are Kelvin (equivalent to 25 degrees Celsius)
     EIGENVALUE_TOLERANCE = 1e-12  # mask values lower than the tolerance when calculating the rate constants
 
@@ -64,11 +61,6 @@ class Experiment:
         Keq_threshold: Optional[float] = None,
         mass_balance_threshold: Optional[float] = None,
     ):
-        # see the following hyperlink for documentation on this string formatting:
-        # https://docs.python.org/release/3.0.1/library/string.html#formatstrings
-        formatting_string = "I'm born, wahoo!   My temperature is: {0:>8.2F}\N{DEGREE SIGN}C  {1:>8.2F}\N{DEGREE SIGN}K"
-        # logger.info(formatting_string.format(input_temp, input_temp + experiment.TEMPERATURE_CONVERSION_FACTOR))
-
         # required puzzle variables
         self.species_array = input_reaction_mechanism.get_name_set()
         self.number_of_reactions = input_reaction_mechanism.number_of_reactions
@@ -84,10 +76,11 @@ class Experiment:
         )
 
         # as sorted single values
-        self.temp = float(input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR)
-        self.RT = R * np.asarray(
-            input_temp + Experiment.TEMPERATURE_CONVERSION_FACTOR, dtype=float
-        )
+        # Temperatures are absolute, in kelvin, as the play page labels them.
+        self.temp = float(input_temp)
+        if not self.temp > 0:
+            raise ValueError(f"Temperature must be above 0 K, got {input_temp!r}.")
+        self.RT = R * self.temp
         self.scaling_factor = Experiment.SCALING_FACTOR
         self.Keq_threshold = (
             Keq_threshold if (Keq_threshold is not None) else pow(10, -7)

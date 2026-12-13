@@ -63,7 +63,10 @@ def test_preequilibrate():
         molecule_conc_list=[0, 0],
     )
     preequilibrate_reagent("test_job", mechanism, condition, "O2", diag=False)
-    expected_concentrations = {"O2": 0.32, "O": 1.36}
+    # The engine scales energies so the largest energy change is 1000 R, so here
+    # K = [O]^2 / [O2] = exp(1000 / T). With 2 [O2] + [O] = 2 (mass balance) at
+    # T = 300 K, that gives [O2] = 0.112 and [O] = 1.775.
+    expected_concentrations = {"O2": 0.112, "O": 1.775}
     for species, expected in expected_concentrations.items():
         assert np.isclose(
             condition.molecule_concentrations[species], expected, atol=1e-2
