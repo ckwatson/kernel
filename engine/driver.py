@@ -251,6 +251,13 @@ def run_proposed_experiment(
             return None
         # if only one reaction is 'bad' then try to remove it and solve again
         elif bad_rxn.size == 1:
+            # Removing the only proposed reaction would leave nothing to simulate.
+            if proposed_model.number_of_reactions == 1:
+                logger.info(
+                    "An issue has been detected. Your only reaction is unstable.\n"
+                    " Cannot proceed with user reaction, input new reaction."
+                )
+                return None
 
             logger.info(
                 "An issue has been detected. Reaction "
